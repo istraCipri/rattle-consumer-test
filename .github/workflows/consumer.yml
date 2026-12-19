@@ -11,7 +11,7 @@ jobs:
   hello:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: rattle-tools/setup-rattle@v1
         with:
           version: '0.1.0'
@@ -21,7 +21,7 @@ jobs:
   verify-positive:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: rattle-tools/setup-rattle@v1
         with:
           version: '0.1.0'
@@ -30,7 +30,7 @@ jobs:
   verify-negative:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: rattle-tools/setup-rattle@v1
         with:
           version: '0.1.0'
