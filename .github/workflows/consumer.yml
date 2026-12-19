@@ -1,0 +1,42 @@
+name: consumer
+# Independent consumer of the published Marketplace action: no checkout of the toolchain repos.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  hello:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rattle-tools/setup-rattle@v1
+        with:
+          version: '0.1.0'
+      - run: bazel build //:hello
+      - run: test "$(bazel-bin/hello)" = "Hello from Rattle"
+
+  verify-positive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rattle-tools/setup-rattle@v1
+        with:
+          version: '0.1.0'
+      - run: bazel build //verified
+
+  verify-negative:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rattle-tools/setup-rattle@v1
+        with:
+          version: '0.1.0'
+      - name: Must fail on the overflow obligation
+        shell: bash
+        run: |
+          if bazel build //rejected > out.log 2>&1; then cat out.log; echo "rejected crate unexpectedly built"; exit 1; fi
+          grep -q "goal overflow_add-result" out.log
+          echo "failed for the intended reason"
